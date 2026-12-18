@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NotaRahasia — private freelancer invoices with selective disclosure. Local mock demo for the BNB Chain Privacy Hackathon AnomaPay track. No wallet, no real funds." />
+  <title>NotaRahasia — Private Freelancer Invoices</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">BNB Chain Privacy Hackathon · AnomaPay track · local mock demo</p>
+      <h1>NotaRahasia</h1>
+      <p class="lede">Send a freelancer invoice without putting your client, your rates, and your exact income on public display. The chain sees a commitment. Your client sees the invoice. An auditor sees only the line item you choose to disclose.</p>
+      <div class="badges" aria-label="Demo safety status">
+        <span class="badge">No wallet</span>
+        <span class="badge">No real funds</span>
+        <span class="badge">No network calls</span>
+        <span class="badge accent">Adapter: MOCK</span>
+      </div>
+      <div class="audience-grid" aria-label="Who sees what">
+        <article><h2>Public</h2><p>Hash, currency, amount band, item count.</p></article>
+        <article><h2>Client</h2><p>Full invoice and exact total.</p></article>
+        <article><h2>Auditor</h2><p>One disclosed item, verified against the commitment.</p></article>
+      </div>
+      <ol class="flow" aria-label="Demo flow">
+        <li>Create invoice</li>
+        <li>Commit privately</li>
+        <li>Disclose one item</li>
+        <li>Verify without oversharing</li>
+      </ol>
+    </header>
+
+    <section class="grid">
+      <form id="invoice-form" class="card">
+        <div class="card-head">
+          <h2>1 · Create a private invoice</h2>
+          <button type="button" id="reset-sample" class="ghost small">Reset sample</button>
+        </div>
+        <label>Issuer alias <input id="issuer" value="Studio Senja" required autocomplete="off" /></label>
+        <label>Client alias <input id="client" value="Client A" required autocomplete="off" /></label>
+        <label>Currency <input id="currency" value="USDT" required maxlength="5" autocomplete="off" /></label>
+        <div id="items"></div>
+        <div class="actions">
+          <button type="button" id="add-item" class="ghost">+ Add line item</button>
+          <button type="submit" class="primary">Create commitment</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+        <p class="note">Demo data only. Do not paste real client names, tax IDs, wallet seeds, or private keys.</p>
+      </form>
+
+      <section class="card" aria-live="polite">
+        <div class="card-head">
+          <h2>2 · What the public sees</h2>
+          <button type="button" id="copy-public" class="ghost small" disabled>Copy JSON</button>
+        </div>
+        <div id="public-summary" class="summary">Create a commitment to preview the public view.</div>
+        <details>
+          <summary>Public JSON</summary>
+          <pre id="public-view">—</pre>
+        </details>
+        <h3>AnomaPay adapter plan <span class="pill">MOCK</span></h3>
+        <div id="adapter-plan" class="plan">No plan yet.</div>
+        <details>
+          <summary>Adapter plan JSON</summary>
+          <pre id="intent-view">—</pre>
+        </details>
+      </section>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>3 · Selectively disclose one item</h2>
+        <p>Pick a line item to reveal to an auditor. The code proves that item matches the commitment — without revealing the rest.</p>
+        <label>Line item
+          <select id="disclose-index"></select>
+        </label>
+        <div class="actions">
+          <button id="make-code" class="primary" disabled>Generate disclosure code</button>
+          <button id="copy-code" class="ghost" disabled>Copy code</button>
+        </div>
+        <textarea id="code-out" rows="4" readonly placeholder="Disclosure code appears here"></textarea>
+        <p class="note">Treat disclosure codes like passwords: anyone holding one can verify that item.</p>
+      </section>
+
+      <section class="card">
+        <h2>4 · Verify a disclosure</h2>
+        <textarea id="code-in" rows="4" placeholder="Paste an NR1.… disclosure code"></textarea>
+        <div class="actions">
+          <button id="verify" class="primary">Verify</button>
+          <button id="tamper" class="ghost" disabled>Tamper amount (demo)</button>
+        </div>
+        <div id="verify-summary" class="summary">No verification yet.</div>
+        <details>
+          <summary>Verification JSON</summary>
+          <pre id="verify-out">—</pre>
+        </details>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Who learns what?</h2>
+      <div class="tabs" role="tablist" aria-label="Exposure level">
+        <button data-level="public" class="tab active" role="tab" aria-selected="true">Public</button>
+        <button data-level="client" class="tab" role="tab" aria-selected="false">Client</button>
+        <button data-level="auditor" class="tab" role="tab" aria-selected="false">Auditor</button>
+      </div>
+      <div id="exposure-summary" class="summary"></div>
+      <details>
+        <summary>Exposure JSON</summary>
+        <pre id="exposure"></pre>
+      </details>
+      <p class="note">Honest limits: a hash commitment hides content, not timing. In AnomaPay, shielding/unshielding addresses are visible, and proving services may see witness metadata during proof generation. This demo therefore labels the payment layer as a mock instead of overselling hashes as full payment privacy.</p>
+    </section>
+
+    <footer>
+      <p>Built during the hackathon window with LLM assistance. Local prototype only — not registered, not submitted, no wallet connected.</p>
+    </footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
